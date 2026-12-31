@@ -92,7 +92,7 @@ typedef struct
      * @brief 転送開始
      * @note  同期／非同期によるデータ転送に対応します。
      *        同期処理による転送を行う場合は、全データの転送後に関数内で transfer_cb() の呼び出し後にリターンしてください。
-     *        非同期処理による転送を行う場合は、データの転送状態かかわらず即座にリターンし、データ転送完了割り込み内で transfer_cb() の呼び出しを行ってください。
+     *        非同期処理による転送を行う場合は、データの転送結果にかかわらず即座にリターンし、データ転送完了割り込み内で transfer_cb() の呼び出しを行ってください。
      */
     uint8_t (*transfer)(const uint8_t *p, uint32_t s, sr74hc595_transfer_complete_cb_t transfer_cb, void *ctx);
 

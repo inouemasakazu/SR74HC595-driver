@@ -35,7 +35,9 @@ static uint8_t reverse_bits_u8(uint8_t b);
 static void copy_transfer_buffer(sr74hc595_t *ins, const uint8_t *p_src, uint32_t len);
 static void on_transfer_complete(void *ctx, uint8_t status);
 
-/** 8bit ビット反転ヘルパ（LSB First 変換用） */
+/**
+ * @brief 8bit ビット反転ヘルパ（LSB First 変換用）
+ */
 static uint8_t reverse_bits_u8(uint8_t b)
 {
     b = (uint8_t)(((b & 0xF0U) >> 4U) | ((b & 0x0FU) << 4U));
@@ -87,7 +89,7 @@ static void on_transfer_complete(void *ctx, uint8_t status)
         /* ラッチ制御 */
         if (0 == ins->interface.latch())
         {
-            /* ラッチ制御 */
+            /* 正常終了したため、ドライバの状態を待機状態に遷移させる */
             ins->state = SR74HC595_STATE_IDLE;
         }
         else
